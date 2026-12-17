@@ -1,0 +1,40 @@
+[project]
+name = "gdrive-multi-mcp"
+version = "0.2.0"
+description = "Multi-account Google Drive MCP server (stdio + Streamable HTTP with Dual-Auth OAuth 2.1 and Bearer) with cross-account search, batch organization, duplicate detection, safe trash, and cloud transfers."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.6.0,<2",
+    "google-api-python-client>=2.150.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.2.0",
+    "filelock>=3.16.0",
+    "pydantic>=2.8.0",
+    "pypdf>=5.0.0",
+    "python-docx>=1.1.0",
+    "httpx>=0.27.0",
+    "starlette>=0.38.0",
+    "uvicorn>=0.30.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+gdrive-multi-mcp = "gdrive_multi_mcp.server:main"
+gdrive-auth = "gdrive_multi_mcp.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gdrive_multi_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
