@@ -293,10 +293,16 @@ class MultiDriveService:
 
     def _resolve_staging_path(self, raw_path: str) -> Path:
         cleaned = (raw_path or "").strip().replace("\\", "/")
-        for prefix in ("/data/staging/", "data/staging/", "staging/", "/"):
+        for prefix in ("/data/staging/", "data/staging/", "staging/"):
             if cleaned.startswith(prefix):
                 cleaned = cleaned[len(prefix) :]
-        if not cleaned or ".." in cleaned.split("/"):
+                break
+        if (
+            not cleaned
+            or cleaned.startswith("/")
+            or (len(cleaned) >= 2 and cleaned[1] == ":")
+            or ".." in cleaned.split("/")
+        ):
             raise PermissionError(
                 "Remote mode forbids arbitrary server paths. Pass content_text, content_base64, source_url, or a relative file inside /data/staging."
             )
