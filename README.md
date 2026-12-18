@@ -60,6 +60,6 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-## Resumo em Portugues
+## Resumo em Português
 
 Servidor MCP multi-conta para Google Drive com suporte a transporte duplo (`stdio` e `streamable-http`) e autenticação dupla (Bearer estático e OAuth 2.1 DCR RFC 7591 com PKCE S256). Permite busca simultânea entre contas (`account="all"`), cópia entre contas distintas, detecção de duplicatas por MD5, organização em lote com modo `dry-run`, proteção Anti-SSRF e links temporários de download assinados com HMAC.
